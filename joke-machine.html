@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Jacobs Lunch Box Spectacular 😂</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    font-family: 'Nunito', sans-serif;
+    color: #fff;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  h1 { font-family: 'Fredoka One', cursive; color: #ffd700; text-shadow: 0 2px 10px rgba(255,215,0,0.3); font-size: 32px; }
+  .subtitle { opacity: 0.6; font-size: 13px; margin-top: 2px; }
+  .tabs { display: flex; gap: 4px; margin: 16px 0; background: rgba(0,0,0,0.2); border-radius: 14px; padding: 4px; }
+  .tab { background: none; border: none; cursor: pointer; font-family: 'Fredoka One', cursive; font-size: 16px; padding: 10px 20px; border-radius: 12px; color: #fff; opacity: 0.5; transition: all 0.15s; }
+  .tab.active { opacity: 1; background: rgba(255,255,255,0.15); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
+  select { background: rgba(255,255,255,0.1); color: #fff; border: 2px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 8px 12px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; }
+  select option { background: #1a1a2e; }
+  .theme-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; max-width: 500px; width: 100%; }
+  .theme-pills::-webkit-scrollbar { height: 4px; }
+  .theme-pills::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 2px; }
+  .pill { cursor: pointer; border-radius: 20px; padding: 6px 12px; font-size: 13px; font-weight: 700; transition: all 0.15s; border: 2px solid transparent; white-space: nowrap; background: rgba(255,255,255,0.1); color: #fff; }
+  .pill.active { background: #ffd700; color: #1a1a2e; }
+  .pill:hover { transform: scale(1.05); }
+  .joke-card {
+    width: 100%; max-width: 500px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 28px;
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    min-height: 240px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative;
+    transition: all 0.25s ease;
+  }
+  .joke-card.anim-out { transform: translateX(-80px); opacity: 0; }
+  .joke-card.anim-save { transform: translateX(80px); opacity: 0; }
+  .joke-card.anim-up { transform: translateY(-30px); opacity: 0; }
+  .badges { position: absolute; top: 16px; left: 16px; display: flex; gap: 6px; }
+  .badge { border-radius: 10px; padding: 3px 10px; font-size: 11px; font-weight: 700; }
+  .badge-theme { background: rgba(255,215,0,0.2); color: #ffd700; }
+  .badge-type { background: rgba(100,200,255,0.15); color: #7dd8ff; }
+  .badge-used { position: absolute; top: 14px; right: 16px; font-size: 11px; color: #aaa; }
+  .joke-q { font-size: 20px; font-weight: 700; margin: 20px 0; line-height: 1.4; }
+  .reveal-btn {
+    background: linear-gradient(135deg, #ffd700, #ff9500);
+    color: #1a1a2e; border: none; border-radius: 16px;
+    font-family: 'Fredoka One', cursive; font-size: 16px;
+    padding: 12px 32px; cursor: pointer; transition: all 0.15s;
+  }
+  .reveal-btn:hover { transform: scale(1.07); }
+  .answer-box {
+    background: rgba(255,215,0,0.1); border: 2px solid rgba(255,215,0,0.3);
+    border-radius: 16px; padding: 16px 20px; width: 100%;
+    animation: popIn 0.3s ease;
+  }
+  .answer-box p { font-size: 18px; font-weight: 800; color: #ffd700; }
+  @keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; justify-content: center; }
+  .btn { border: none; border-radius: 16px; font-family: 'Fredoka One', cursive; font-size: 14px; padding: 10px 18px; cursor: pointer; transition: all 0.15s; }
+  .btn:hover { transform: scale(1.07); }
+  .btn:active { transform: scale(0.97); }
+  .btn-skip { background: rgba(255,80,80,0.2); color: #ff8080; border: 2px solid rgba(255,80,80,0.3); }
+  .btn-used { background: rgba(180,180,255,0.15); color: #b4b4ff; border: 2px solid rgba(180,180,255,0.3); }
+  .btn-save { background: rgba(100,220,100,0.2); color: #80ff80; border: 2px solid rgba(100,220,100,0.3); }
+  .btn-next { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; padding: 10px 24px; }
+  .stats { display: flex; gap: 20px; margin-top: 20px; opacity: 0.5; font-size: 12px; }
+  .empty { text-align: center; padding: 40px; opacity: 0.5; }
+  .empty .emoji { font-size: 48px; display: block; margin-bottom: 12px; }
+  /* Saved view */
+  .saved-card { background: rgba(255,255,255,0.08); border-radius: 16px; padding: 16px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.1); display: flex; gap: 12px; align-items: flex-start; }
+  .saved-card .content { flex: 1; }
+  .saved-card .q { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+  .saved-card .a { color: #ffd700; font-size: 14px; }
+  .saved-card .remove { background: none; border: none; cursor: pointer; color: #ff8080; font-size: 18px; flex-shrink: 0; }
+  .btn-clear { background: rgba(255,80,80,0.15); color: #ff8080; border: 2px solid rgba(255,80,80,0.2); width: 100%; margin-top: 8px; padding: 12px; border-radius: 16px; font-family: 'Fredoka One', cursive; font-size: 15px; cursor: pointer; }
+  /* Toast */
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.95); color: #1a1a2e; padding: 10px 24px; border-radius: 30px; font-family: 'Fredoka One', cursive; font-size: 16px; z-index: 999; box-shadow: 0 4px 20px rgba(0,0,0,0.3); animation: slideUp 0.3s ease; pointer-events: none; }
+  @keyframes slideUp { from { transform: translateX(-50%) translateY(20px); opacity: 0; } to { transform: translateX(-50%) translateY(0); opacity: 1; } }
+  .view { width: 100%; max-width: 500px; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+  .saved-header { font-family: 'Fredoka One', cursive; color: #ffd700; font-size: 22px; text-align: center; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+
+<div style="text-align:center; margin-bottom:16px;">
+  <div style="font-size:42px; line-height:1">😂</div>
+  <h1>The Jacobs Lunch Box Spectacular</h1>
+  <p class="subtitle" id="joke-count"></p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchView('main')" id="tab-main">🎲 Jokes</button>
+  <button class="tab" onclick="switchView('saved')" id="tab-saved">💾 Saved</button>
+</div>
+
+<!-- MAIN VIEW -->
+<div class="view" id="view-main">
+  <div class="filters">
+    <select id="age-filter" onchange="applyFilters()">
+      <option value="all">All Ages</option>
+      <option value="young">Ages 5–7</option>
+      <option value="older">Ages 8–12</option>
+    </select>
+    <select id="type-filter" onchange="applyFilters()">
+      <option value="all">All Types</option>
+      <option value="riddle">Riddles</option>
+      <option value="pun">Puns</option>
+      <option value="cheesy">Cheesy</option>
+    </select>
+  </div>
+
+  <div class="theme-pills" id="theme-pills"></div>
+
+  <div class="joke-card" id="joke-card">
+    <div class="badges">
+      <span class="badge badge-theme" id="badge-theme"></span>
+      <span class="badge badge-type" id="badge-type"></span>
+    </div>
+    <span class="badge-used" id="badge-used"></span>
+    <p class="joke-q" id="joke-q"></p>
+    <div id="answer-area"></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-skip" onclick="skipJoke()" title="Never show again">⏭️ Skip Forever</button>
+    <button class="btn btn-used" onclick="markUsed()" title="Mark as told">📌 Used It</button>
+    <button class="btn btn-save" onclick="saveJoke()" title="Save for later">💾 Save</button>
+    <button class="btn btn-next" onclick="nextJoke()">Next ➡️</button>
+  </div>
+
+  <div class="stats">
+    <span>💾 <span id="stat-saved">0</span> saved</span>
+    <span>📌 <span id="stat-used">0</span> used</span>
+    <span>⏭️ <span id="stat-skipped">0</span> skipped</span>
+  </div>
+</div>
+
+<!-- SAVED VIEW -->
+<div class="view" id="view-saved" style="display:none;">
+  <p class="saved-header">💾 Saved Jokes (<span id="saved-count">0</span>)</p>
+  <div id="saved-list"></div>
+</div>
+
+<script>
+// ============================================================
+// JOKE DATABASE
+// ============================================================
+const ALL_JOKES = [
+  // ANIMALS - Young (5-7)
+  { id: 1, theme: "animals", ageMin: 5, ageMax: 7, type: "riddle", q: "What do you call a sleeping dinosaur?", a: "A dino-snore! 💤" },
+  { id: 2, theme: "animals", ageMin: 5, ageMax: 7, type: "riddle", q: "Why don't elephants use computers?", a: "Because they're afraid of the mouse! 🐭" },
+  { id: 3, theme: "animals", ageMin: 5, ageMax: 7, type: "riddle", q: "What do you call a fish without eyes?", a: "A fsh! 🐟" },
+  { id: 4, theme: "animals", ageMin: 5, ageMax: 7, type: "pun", q: "Why are cats bad storytellers?", a: "Because they only have one tail! 🐱" },
+  { id: 5, theme: "animals", ageMin: 5, ageMax: 7, type: "riddle", q: "What do you get when you cross a snowman and a vampire?", a: "Frostbite! 🧛" },
+  { id: 6, theme: "animals", ageMin: 5, ageMax: 7, type: "pun", q: "What do you call a bear with no teeth?", a: "A gummy bear! 🐻" },
+  { id: 7, theme: "animals", ageMin: 5, ageMax: 7, type: "riddle", q: "What animal is always at a baseball game?", a: "A bat! 🦇" },
+  { id: 8, theme: "animals", ageMin: 5, ageMax: 7, type: "pun", q: "Why do cows wear bells?", a: "Because their horns don't work! 🐄" },
+  { id: 9, theme: "animals", ageMin: 5, ageMax: 7, type: "riddle", q: "What do you call a lazy kangaroo?", a: "A pouch potato! 🦘" },
+  { id: 10, theme: "animals", ageMin: 5, ageMax: 7, type: "pun", q: "What do you call a pig that does karate?", a: "A pork chop! 🥷" },
+  // ANIMALS - Older (8-12)
+  { id: 11, theme: "animals", ageMin: 8, ageMax: 12, type: "pun", q: "What's smarter than a talking parrot?", a: "A spelling bee! 🐝" },
+  { id: 12, theme: "animals", ageMin: 8, ageMax: 12, type: "pun", q: "What do you call two octopuses that look exactly alike?", a: "Itenticle! 🐙" },
+  { id: 13, theme: "animals", ageMin: 8, ageMax: 12, type: "riddle", q: "Why did the lion lose at poker?", a: "He was playing with a cheetah! 🐆" },
+  { id: 14, theme: "animals", ageMin: 8, ageMax: 12, type: "pun", q: "What do you call an alligator in a vest?", a: "An investigator! 🐊" },
+  { id: 15, theme: "animals", ageMin: 8, ageMax: 12, type: "cheesy", q: "Did you hear about the cat who swallowed a ball of yarn?", a: "She had mittens! 🧶" },
+  { id: 16, theme: "animals", ageMin: 8, ageMax: 12, type: "riddle", q: "What do you get if you cross a dog and a calculator?", a: "A friend you can count on! 🐶" },
+  { id: 17, theme: "animals", ageMin: 8, ageMax: 12, type: "pun", q: "Why do fish swim in saltwater?", a: "Because pepper makes them sneeze! 🐠" },
+  { id: 18, theme: "animals", ageMin: 8, ageMax: 12, type: "riddle", q: "What do you call a cow with no legs?", a: "Ground beef! 🐄" },
+  // FOOD - Young
+  { id: 19, theme: "food", ageMin: 5, ageMax: 7, type: "pun", q: "Why did the banana go to the doctor?", a: "Because it wasn't peeling well! 🍌" },
+  { id: 20, theme: "food", ageMin: 5, ageMax: 7, type: "riddle", q: "What do elves eat for breakfast?", a: "Frosted Flakes! 🧝" },
+  { id: 21, theme: "food", ageMin: 5, ageMax: 7, type: "pun", q: "Why did the tomato turn red?", a: "Because it saw the salad dressing! 🥗" },
+  { id: 22, theme: "food", ageMin: 5, ageMax: 7, type: "riddle", q: "What do you call cheese that isn't yours?", a: "Nacho cheese! 🧀" },
+  { id: 23, theme: "food", ageMin: 5, ageMax: 7, type: "pun", q: "Why did the cookie go to the doctor?", a: "Because it was feeling crummy! 🍪" },
+  { id: 24, theme: "food", ageMin: 5, ageMax: 7, type: "riddle", q: "What do you call a fake noodle?", a: "An impasta! 🍝" },
+  { id: 25, theme: "food", ageMin: 5, ageMax: 7, type: "pun", q: "Why was the mushroom invited to all the parties?", a: "Because he was a real fungi! 🍄" },
+  { id: 26, theme: "food", ageMin: 5, ageMax: 7, type: "riddle", q: "What's a scarecrow's favorite fruit?", a: "Straw-berries! 🍓" },
+  // FOOD - Older
+  { id: 27, theme: "food", ageMin: 8, ageMax: 12, type: "pun", q: "I'm on a seafood diet. I see food and I eat it.", a: "Unlimited breadsticks strategy! 🍕" },
+  { id: 28, theme: "food", ageMin: 8, ageMax: 12, type: "cheesy", q: "Did you hear the joke about the pizza?", a: "Never mind, it's too cheesy! 🍕" },
+  { id: 29, theme: "food", ageMin: 8, ageMax: 12, type: "riddle", q: "What did the grape say when it got stepped on?", a: "Nothing, it just let out a little wine! 🍇" },
+  { id: 30, theme: "food", ageMin: 8, ageMax: 12, type: "cheesy", q: "Why did the melon jump into the lake?", a: "It wanted to become a watermelon! 🍈" },
+  { id: 31, theme: "food", ageMin: 8, ageMax: 12, type: "pun", q: "What do you call a stolen yam?", a: "A hot potato! 🥔" },
+  { id: 32, theme: "food", ageMin: 8, ageMax: 12, type: "riddle", q: "Why did the chef get arrested?", a: "Because he was caught beating eggs! 🥚" },
+  { id: 33, theme: "food", ageMin: 8, ageMax: 12, type: "pun", q: "I wrote a song about a tortilla.", a: "Well, it's more of a wrap! 🌯" },
+  // SPORTS - Young
+  { id: 34, theme: "sports", ageMin: 5, ageMax: 7, type: "riddle", q: "Why can't Cinderella play soccer?", a: "Because she always runs away from the ball! ⚽" },
+  { id: 35, theme: "sports", ageMin: 5, ageMax: 7, type: "pun", q: "What do you call a snowman playing baseball?", a: "A cold batter! ⛄" },
+  { id: 36, theme: "sports", ageMin: 5, ageMax: 7, type: "riddle", q: "Why did the golfer bring an extra pair of pants?", a: "In case he got a hole in one! ⛳" },
+  { id: 37, theme: "sports", ageMin: 5, ageMax: 7, type: "pun", q: "What do basketball players eat for breakfast?", a: "Dunkin' Donuts! 🍩" },
+  { id: 38, theme: "sports", ageMin: 5, ageMax: 7, type: "riddle", q: "Why is tennis such a loud sport?", a: "Because every player raises a racket! 🎾" },
+  // SPORTS - Older
+  { id: 39, theme: "sports", ageMin: 8, ageMax: 12, type: "riddle", q: "What did the baseball glove say to the ball?", a: "Catch you later! ⚾" },
+  { id: 40, theme: "sports", ageMin: 8, ageMax: 12, type: "pun", q: "Why are football stadiums so cool?", a: "Because they're full of fans! 🏟️" },
+  { id: 41, theme: "sports", ageMin: 8, ageMax: 12, type: "cheesy", q: "I tried to write a joke about soccer…", a: "But I couldn't get it past the goalie! 🥅" },
+  { id: 42, theme: "sports", ageMin: 8, ageMax: 12, type: "riddle", q: "What's a ghost's favorite position in hockey?", a: "Ghoul-tender! 👻" },
+  { id: 43, theme: "sports", ageMin: 8, ageMax: 12, type: "cheesy", q: "Did you hear about the tennis match on the moon?", a: "No atmosphere — but the crowd was out of this world! 🌙" },
+  { id: 44, theme: "sports", ageMin: 8, ageMax: 12, type: "riddle", q: "Why did the swimmer become a banker?", a: "To improve his stroke! 🏊" },
+  { id: 45, theme: "sports", ageMin: 8, ageMax: 12, type: "pun", q: "What do you call a quarterback who can sing?", a: "A touchdown! 🎵" },
+  // SCHOOL - Young
+  { id: 46, theme: "school", ageMin: 5, ageMax: 7, type: "riddle", q: "Why did the student eat his homework?", a: "Because the teacher told him it was a piece of cake! 🎂" },
+  { id: 47, theme: "school", ageMin: 5, ageMax: 7, type: "pun", q: "Why was the math book sad?", a: "It had too many problems! 📚" },
+  { id: 48, theme: "school", ageMin: 5, ageMax: 7, type: "riddle", q: "What do you call a teacher without students?", a: "Happy! 😄" },
+  { id: 49, theme: "school", ageMin: 5, ageMax: 7, type: "pun", q: "What's a witch's favorite subject in school?", a: "Spelling! 🔮" },
+  { id: 50, theme: "school", ageMin: 5, ageMax: 7, type: "riddle", q: "Why did the clock get sent to the principal's office?", a: "For tocking too much! ⏰" },
+  // SCHOOL - Older
+  { id: 51, theme: "school", ageMin: 8, ageMax: 12, type: "riddle", q: "What do you call a story about a broken pencil?", a: "Pointless! ✏️" },
+  { id: 52, theme: "school", ageMin: 8, ageMax: 12, type: "cheesy", q: "Why did the student drown in a pool of letters?", a: "He was in the deep end of the alphabet! 🔤" },
+  { id: 53, theme: "school", ageMin: 8, ageMax: 12, type: "pun", q: "What's the difference between a teacher and a train?", a: "One says 'Spit out your gum,' the other says 'Choo choo!' 🚂" },
+  { id: 54, theme: "school", ageMin: 8, ageMax: 12, type: "riddle", q: "What did zero say to eight?", a: "Nice belt! 🎉" },
+  { id: 55, theme: "school", ageMin: 8, ageMax: 12, type: "pun", q: "Why is history the sweetest subject?", a: "It's full of dates! 📅" },
+  { id: 56, theme: "school", ageMin: 8, ageMax: 12, type: "cheesy", q: "Why should you never bring a clock to class?", a: "Because time flies when you're having fun — and you'll only make the teacher jealous! ⏱️" },
+  { id: 57, theme: "school", ageMin: 8, ageMax: 12, type: "riddle", q: "Why did the geometry student fail his test?", a: "He left out too many angles! 📐" },
+  // HOLIDAYS - Young
+  { id: 58, theme: "holidays", ageMin: 5, ageMax: 7, type: "riddle", q: "What do elves learn in school?", a: "The elf-abet! 🎄" },
+  { id: 59, theme: "holidays", ageMin: 5, ageMax: 7, type: "pun", q: "Why does Santa go down the chimney?", a: "Because it soots him! 🎅" },
+  { id: 60, theme: "holidays", ageMin: 5, ageMax: 7, type: "riddle", q: "What do you get when you cross a snowman and a dog?", a: "Frostbite! 🐕" },
+  { id: 61, theme: "holidays", ageMin: 5, ageMax: 7, type: "pun", q: "What do you call a scary reindeer?", a: "A cari-BOO! 👻" },
+  { id: 62, theme: "holidays", ageMin: 5, ageMax: 7, type: "riddle", q: "What do snowmen eat for breakfast?", a: "Frosted Flakes! ❄️" },
+  // HOLIDAYS - Older
+  { id: 63, theme: "holidays", ageMin: 8, ageMax: 12, type: "pun", q: "What did Adam say on December 24th?", a: "It's Christmas, Eve! 🌟" },
+  { id: 64, theme: "holidays", ageMin: 8, ageMax: 12, type: "cheesy", q: "I asked Santa for a dictionary for Christmas.", a: "He said, 'Can you define what you want?' 📖" },
+  { id: 65, theme: "holidays", ageMin: 8, ageMax: 12, type: "pun", q: "Why did the Halloween witch get a bad grade?", a: "She couldn't spell! 🧙" },
+  { id: 66, theme: "holidays", ageMin: 8, ageMax: 12, type: "cheesy", q: "What do you call a Thanksgiving turkey the day after?", a: "Lucky! 🦃" },
+  { id: 67, theme: "holidays", ageMin: 8, ageMax: 12, type: "riddle", q: "What do you call a very small Valentine?", a: "A valen-tiny! 💝" },
+  { id: 68, theme: "holidays", ageMin: 8, ageMax: 12, type: "pun", q: "Why was the Easter egg hiding?", a: "Because it was a little chicken! 🐣" },
+  // MOVIES - Young
+  { id: 69, theme: "movies", ageMin: 5, ageMax: 7, type: "riddle", q: "Why can't Elsa have a balloon?", a: "Because she'll let it go! 🎈" },
+  { id: 70, theme: "movies", ageMin: 5, ageMax: 7, type: "pun", q: "What does Simba's dad say when his son walks too slow?", a: "Mufasa! (Move faster!) 🦁" },
+  { id: 71, theme: "movies", ageMin: 5, ageMax: 7, type: "pun", q: "What does Ariel wash her clams with?", a: "Tide! 🌊" },
+  { id: 72, theme: "movies", ageMin: 5, ageMax: 7, type: "riddle", q: "Why doesn't Woody ever look left?", a: "Because he can't stop looking to infinity and beyond! 🚀" },
+  // MOVIES - Older
+  { id: 73, theme: "movies", ageMin: 8, ageMax: 12, type: "pun", q: "Why did Luke Skywalker always sleep with the light on?", a: "Because he was afraid of the Darth! 🌑" },
+  { id: 74, theme: "movies", ageMin: 8, ageMax: 12, type: "riddle", q: "What do you call a Jedi who loves to garden?", a: "Obi-Wan Cana-grow! 🌱" },
+  { id: 75, theme: "movies", ageMin: 8, ageMax: 12, type: "cheesy", q: "Did you hear about the new Spiderman movie?", a: "It has great web development! 🕷️" },
+  { id: 76, theme: "movies", ageMin: 8, ageMax: 12, type: "pun", q: "Why did Batman go to the grocery store?", a: "He heard cereal killers were on the loose! 🦇" },
+  { id: 77, theme: "movies", ageMin: 8, ageMax: 12, type: "riddle", q: "What does Thor use to clean his ears?", a: "Q-thunderbolts! ⚡" },
+  { id: 78, theme: "movies", ageMin: 8, ageMax: 12, type: "cheesy", q: "My wife and I watched three movies back to back. Luckily I was the one facing the TV.", a: "Classic dad move. 📺" },
+  // MUSIC - Young
+  { id: 79, theme: "music", ageMin: 5, ageMax: 7, type: "riddle", q: "What do you call a cow that plays guitar?", a: "A moo-sician! 🎸" },
+  { id: 80, theme: "music", ageMin: 5, ageMax: 7, type: "pun", q: "Why did the music teacher need a ladder?", a: "To reach the high notes! 🎵" },
+  { id: 81, theme: "music", ageMin: 5, ageMax: 7, type: "riddle", q: "What is a skeleton's favorite instrument?", a: "The trom-BONE! 🎺" },
+  { id: 82, theme: "music", ageMin: 5, ageMax: 7, type: "pun", q: "What do you call a musical insect?", a: "A hum-bug! 🐛" },
+  // MUSIC - Older
+  { id: 83, theme: "music", ageMin: 8, ageMax: 12, type: "cheesy", q: "I wrote a song about a tortilla. Well, it's more of a wrap.", a: "Grammy-worthy. 🌯" },
+  { id: 84, theme: "music", ageMin: 8, ageMax: 12, type: "pun", q: "Why did Mozart sell his chickens?", a: "Because they kept saying 'Bach, Bach, Bach!' 🐔" },
+  { id: 85, theme: "music", ageMin: 8, ageMax: 12, type: "riddle", q: "What did Beethoven say when he lost his pencil?", a: "I have no composition! ✏️" },
+  { id: 86, theme: "music", ageMin: 8, ageMax: 12, type: "riddle", q: "What's a ghost's favorite music?", a: "Soul music! 👻" },
+  { id: 87, theme: "music", ageMin: 8, ageMax: 12, type: "pun", q: "Why was the piano player arrested?", a: "He got into treble! 🎹" },
+  // SCIENCE - Young
+  { id: 88, theme: "science", ageMin: 5, ageMax: 7, type: "riddle", q: "What did the volcano say to the other volcano?", a: "I lava you! 🌋" },
+  { id: 89, theme: "science", ageMin: 5, ageMax: 7, type: "pun", q: "Why can't you trust atoms?", a: "Because they make up everything! ⚗️" },
+  { id: 90, theme: "science", ageMin: 5, ageMax: 7, type: "riddle", q: "What did the thermometer say to the other thermometer?", a: "You make my temperature rise! 🌡️" },
+  // SCIENCE - Older
+  { id: 91, theme: "science", ageMin: 8, ageMax: 12, type: "riddle", q: "What did the biologist wear to impress his date?", a: "Designer genes! 🧬" },
+  { id: 92, theme: "science", ageMin: 8, ageMax: 12, type: "cheesy", q: "I would tell you a chemistry joke but I know I wouldn't get a reaction.", a: "H2O... more like H2-No from the crowd! 💧" },
+  { id: 93, theme: "science", ageMin: 8, ageMax: 12, type: "pun", q: "Two atoms are walking down the street. One says 'I lost an electron.' Other asks, 'Are you sure?' First replies:", a: "'I'm positive!' ⚛️" },
+  { id: 94, theme: "science", ageMin: 8, ageMax: 12, type: "riddle", q: "Why did the physics teacher break up with the biology teacher?", a: "There was no chemistry! 🔬" },
+  // TECH/GAMES - Young
+  { id: 95, theme: "tech", ageMin: 5, ageMax: 7, type: "riddle", q: "Why did the computer go to the doctor?", a: "Because it had a virus! 💻" },
+  { id: 96, theme: "tech", ageMin: 5, ageMax: 7, type: "riddle", q: "What did the robot say to the other robot?", a: "'I'm feeling a little rusty today!' 🤖" },
+  { id: 97, theme: "tech", ageMin: 5, ageMax: 7, type: "pun", q: "Why did the computer sneeze?", a: "Because it had too many windows open! 🖥️" },
+  // TECH/GAMES - Older
+  { id: 98, theme: "tech", ageMin: 8, ageMax: 12, type: "pun", q: "Why do programmers prefer dark mode?", a: "Because light attracts bugs! 🐛" },
+  { id: 99, theme: "tech", ageMin: 8, ageMax: 12, type: "riddle", q: "Why did the Minecraft player go to school?", a: "To improve his block-chain of knowledge! ⛏️" },
+  { id: 100, theme: "tech", ageMin: 8, ageMax: 12, type: "cheesy", q: "My computer started singing. I think it's got a hard drive that's into music.", a: "Must be heavy metal — it always crashes! 🤘" },
+  { id: 101, theme: "tech", ageMin: 8, ageMax: 12, type: "pun", q: "Why was the cell phone wearing glasses?", a: "Because it lost all its contacts! 📱" },
+  // DAD JOKES
+  { id: 102, theme: "dad", ageMin: 6, ageMax: 12, type: "cheesy", q: "I'm reading a book about anti-gravity.", a: "It's impossible to put down! 📗" },
+  { id: 103, theme: "dad", ageMin: 6, ageMax: 12, type: "cheesy", q: "Did you hear about the guy who invented Lifesavers?", a: "He made a mint! 🍬" },
+  { id: 104, theme: "dad", ageMin: 6, ageMax: 12, type: "cheesy", q: "I used to hate facial hair, but it grew on me.", a: "Just like all great ideas! 🧔" },
+  { id: 105, theme: "dad", ageMin: 6, ageMax: 12, type: "cheesy", q: "What do you call someone with no body and no nose?", a: "Nobody knows! 🫥" },
+  { id: 106, theme: "dad", ageMin: 6, ageMax: 12, type: "pun", q: "I'm afraid of elevators, so I'm taking steps to avoid them.", a: "One floor at a time! 🪜" },
+  { id: 107, theme: "dad", ageMin: 6, ageMax: 12, type: "cheesy", q: "My wife said I had to stop acting like a flamingo.", a: "I had to put my foot down! 🦩" },
+  { id: 108, theme: "dad", ageMin: 6, ageMax: 12, type: "pun", q: "I only know 25 letters of the alphabet.", a: "I don't know y! 🤷" },
+  { id: 109, theme: "dad", ageMin: 6, ageMax: 12, type: "cheesy", q: "What did the janitor say when he jumped out of the closet?", a: "Supplies! 🧹" },
+  { id: 110, theme: "dad", ageMin: 6, ageMax: 12, type: "cheesy", q: "I don't trust stairs.", a: "They're always up to something! 🪜" },
+  { id: 111, theme: "dad", ageMin: 6, ageMax: 12, type: "pun", q: "Did I tell you the joke about construction?", a: "I'm still working on it! 🏗️" },
+  { id: 112, theme: "dad", ageMin: 6, ageMax: 12, type: "cheesy", q: "Why did the bicycle fall over?", a: "Because it was two-tired! 🚲" },
+  { id: 113, theme: "dad", ageMin: 6, ageMax: 12, type: "pun", q: "What do you call a factory that makes okay products?", a: "A satisfactory! 🏭" },
+  { id: 114, theme: "dad", ageMin: 6, ageMax: 12, type: "cheesy", q: "Spring is here! I got so excited I wet my plants.", a: "Phil Dunphy would be proud. 🌱" },
+  { id: 115, theme: "dad", ageMin: 6, ageMax: 12, type: "cheesy", q: "I'm on a seafood diet.", a: "I see food and I eat it! 🍽️" },
+  { id: 116, theme: "dad", ageMin: 7, ageMax: 12, type: "cheesy", q: "Want to hear a joke about paper?", a: "Never mind — it's tearable. 📄" },
+  { id: 117, theme: "dad", ageMin: 7, ageMax: 12, type: "pun", q: "What do you call a man with a rubber toe?", a: "Roberto! 🦶" },
+  { id: 118, theme: "dad", ageMin: 7, ageMax: 12, type: "cheesy", q: "I asked my dog what 2 minus 2 is.", a: "He said nothing. 🐕" },
+  { id: 119, theme: "dad", ageMin: 7, ageMax: 12, type: "pun", q: "How do you organize a space party?", a: "You planet! 🪐" },
+  { id: 120, theme: "dad", ageMin: 7, ageMax: 12, type: "cheesy", q: "Why don't scientists trust atoms?", a: "Because they make up everything! ⚛️" },
+  // NATURE - Young
+  { id: 121, theme: "nature", ageMin: 5, ageMax: 7, type: "riddle", q: "What kind of tree can you carry in your hand?", a: "A palm tree! 🌴" },
+  { id: 122, theme: "nature", ageMin: 5, ageMax: 7, type: "pun", q: "Why did the sun go to school?", a: "To get a little brighter! ☀️" },
+  { id: 123, theme: "nature", ageMin: 5, ageMax: 7, type: "pun", q: "Why do trees seem suspicious on sunny days?", a: "They seem a little shady! 🌳" },
+  { id: 124, theme: "nature", ageMin: 5, ageMax: 7, type: "riddle", q: "What falls but never gets hurt?", a: "Rain! 🌧️" },
+  // NATURE - Older
+  { id: 125, theme: "nature", ageMin: 8, ageMax: 12, type: "pun", q: "I tried to come up with a joke about wind turbines.", a: "But I'm a huge fan! 💨" },
+  { id: 126, theme: "nature", ageMin: 8, ageMax: 12, type: "riddle", q: "What kind of music do planets sing?", a: "Neptunes! 🎵" },
+  { id: 127, theme: "nature", ageMin: 8, ageMax: 12, type: "pun", q: "I'd tell you a joke about lightning…", a: "…but it would probably strike you as shocking! ⚡" },
+  { id: 128, theme: "nature", ageMin: 8, ageMax: 12, type: "cheesy", q: "What do you call a grumpy mountain?", a: "A peak-y personality! 🏔️" },
+  // TRAVEL
+  { id: 129, theme: "travel", ageMin: 6, ageMax: 12, type: "pun", q: "Why can't you trust an airplane mechanic?", a: "They always bolt! ✈️" },
+  { id: 130, theme: "travel", ageMin: 6, ageMax: 12, type: "riddle", q: "What's a vampire's least favorite city?", a: "Sunnyvale! 🧛" },
+  { id: 131, theme: "travel", ageMin: 6, ageMax: 12, type: "cheesy", q: "I went to France and a local helped me with directions.", a: "Turned out it was a real Paris-ite! 🥐" },
+  { id: 132, theme: "travel", ageMin: 8, ageMax: 12, type: "pun", q: "I used to hate road trips but they've grown on me.", a: "I guess I just needed to get out more! 🚗" },
+  // SILLY / KNOCK KNOCK - Young
+  { id: 133, theme: "silly", ageMin: 5, ageMax: 7, type: "riddle", q: "Knock knock! Who's there? Lettuce. Lettuce who?", a: "Lettuce in, it's cold out here! 🥬" },
+  { id: 134, theme: "silly", ageMin: 5, ageMax: 7, type: "riddle", q: "Knock knock! Who's there? Interrupting cow. Interrupting cow wh—", a: "MOOOO! 🐄" },
+  { id: 135, theme: "silly", ageMin: 5, ageMax: 7, type: "riddle", q: "Knock knock! Who's there? Boo. Boo who?", a: "Don't cry, it's just a joke! 😂" },
+  { id: 136, theme: "silly", ageMin: 5, ageMax: 7, type: "riddle", q: "Knock knock! Who's there? Atch. Atch who?", a: "Bless you! 🤧" },
+  { id: 137, theme: "silly", ageMin: 5, ageMax: 7, type: "pun", q: "What do you call a dog magician?", a: "A labracadabrador! 🐕" },
+  { id: 138, theme: "silly", ageMin: 5, ageMax: 7, type: "riddle", q: "What has four wheels and flies?", a: "A garbage truck! 🚛" },
+  { id: 139, theme: "silly", ageMin: 5, ageMax: 7, type: "riddle", q: "Knock knock! Who's there? Cow says. Cow says who?", a: "No silly, cow says MOOO! 🐄" },
+  { id: 140, theme: "silly", ageMin: 5, ageMax: 7, type: "pun", q: "What do you call a sleeping triceratops?", a: "A dino-snore! 🦕" },
+  // SILLY - Older
+  { id: 141, theme: "silly", ageMin: 8, ageMax: 12, type: "cheesy", q: "I've been trying to write a joke about clocks.", a: "But it's such a time-consuming process! ⏰" },
+  { id: 142, theme: "silly", ageMin: 8, ageMax: 12, type: "riddle", q: "What do you call a pile of cats?", a: "A meowtain! 🐱" },
+  { id: 143, theme: "silly", ageMin: 8, ageMax: 12, type: "pun", q: "What do you call a man with a rubber toe?", a: "Roberto! 🦶" },
+  { id: 144, theme: "silly", ageMin: 8, ageMax: 12, type: "cheesy", q: "I bought some shoes from a drug dealer.", a: "I don't know what he laced them with, but I was tripping all day! 👟" },
+  { id: 145, theme: "silly", ageMin: 8, ageMax: 12, type: "pun", q: "Why did the scarecrow win an award?", a: "Because he was outstanding in his field! 🌾" },
+];
+
+// ============================================================
+// THEMES CONFIG
+// ============================================================
+const THEMES = [
+  { id: "all", label: "All", emoji: "🎲" },
+  { id: "animals", label: "Animals", emoji: "🐾" },
+  { id: "food", label: "Food", emoji: "🍕" },
+  { id: "sports", label: "Sports", emoji: "⚽" },
+  { id: "school", label: "School", emoji: "📚" },
+  { id: "holidays", label: "Holidays", emoji: "🎄" },
+  { id: "movies", label: "Movies", emoji: "🎬" },
+  { id: "music", label: "Music", emoji: "🎵" },
+  { id: "science", label: "Science", emoji: "🔬" },
+  { id: "tech", label: "Tech/Games", emoji: "🎮" },
+  { id: "dad", label: "Dad Jokes", emoji: "👨" },
+  { id: "nature", label: "Nature", emoji: "🌿" },
+  { id: "travel", label: "Travel", emoji: "✈️" },
+  { id: "silly", label: "Silly", emoji: "😜" },
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentTheme = "all";
+let queue = [];
+let currentJoke = null;
+let savedJokes = [];
+let skippedIds = [];
+let usedIds = [];
+let currentView = "main";
+
+// ============================================================
+// INIT
+// ============================================================
+document.getElementById("joke-count").textContent = ALL_JOKES.length + " jokes & counting 🚀";
+
+function buildThemePills() {
+  const container = document.getElementById("theme-pills");
+  container.innerHTML = "";
+  THEMES.forEach(t => {
+    const btn = document.createElement("button");
+    btn.className = "pill" + (t.id === currentTheme ? " active" : "");
+    btn.textContent = t.emoji + " " + t.label;
+    btn.onclick = () => { currentTheme = t.id; buildThemePills(); applyFilters(); };
+    container.appendChild(btn);
+  });
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildQueue() {
+  const age = document.getElementById("age-filter").value;
+  const type = document.getElementById("type-filter").value;
+  let pool = ALL_JOKES.filter(j => {
+    if (skippedIds.includes(j.id)) return false;
+    if (currentTheme !== "all" && j.theme !== currentTheme) return false;
+    if (type !== "all" && j.type !== type) return false;
+    if (age === "young" && (j.ageMax < 5 || j.ageMin > 7)) return false;
+    if (age === "older" && (j.ageMax < 8 || j.ageMin > 12)) return false;
+    return true;
+  });
+  return shuffle(pool);
+}
+
+function applyFilters() {
+  queue = buildQueue();
+  currentJoke = queue[0] || null;
+  renderJoke();
+}
+
+function renderJoke() {
+  const card = document.getElementById("joke-card");
+  if (!currentJoke) {
+    card.innerHTML = '<div class="empty"><span class="emoji">🤔</span><p>No jokes match these filters!</p></div>';
+    return;
+  }
+  const themeObj = THEMES.find(t => t.id === currentJoke.theme) || { emoji: "🎲" };
+  const isUsed = usedIds.includes(currentJoke.id);
+  card.innerHTML = `
+    <div class="badges">
+      <span class="badge badge-theme">${themeObj.emoji} ${currentJoke.theme}</span>
+      <span class="badge badge-type">${currentJoke.type}</span>
+    </div>
+    ${isUsed ? '<span class="badge-used">📌 used</span>' : ''}
+    <p class="joke-q">${currentJoke.q}</p>
+    <div id="answer-area">
+      <button class="reveal-btn" onclick="revealAnswer()">Reveal Answer 👀</button>
+    </div>
+  `;
+  updateStats();
+}
+
+function revealAnswer() {
+  const area = document.getElementById("answer-area");
+  area.innerHTML = `<div class="answer-box"><p>${currentJoke.a}</p></div>`;
+}
+
+function animateCard(cls, cb) {
+  const card = document.getElementById("joke-card");
+  card.classList.add(cls);
+  setTimeout(() => { card.classList.remove(cls); cb(); }, 220);
+}
+
+function advance() {
+  queue = queue.slice(1);
+  if (queue.length === 0) queue = buildQueue();
+  currentJoke = queue[0] || null;
+  renderJoke();
+}
+
+function nextJoke() { animateCard("anim-up", advance); }
+
+function saveJoke() {
+  if (!currentJoke) return;
+  if (!savedJokes.find(j => j.id === currentJoke.id)) {
+    savedJokes.push(currentJoke);
+    showToast("💾 Saved!");
+    updateSavedTab();
+  } else {
+    showToast("Already saved!");
+  }
+  animateCard("anim-save", advance);
+}
+
+function skipJoke() {
+  if (!currentJoke) return;
+  skippedIds.push(currentJoke.id);
+  showToast("⏭️ Skipped forever");
+  animateCard("anim-out", () => { queue = buildQueue(); currentJoke = queue[0] || null; renderJoke(); });
+}
+
+function markUsed() {
+  if (!currentJoke) return;
+  if (!usedIds.includes(currentJoke.id)) {
+    usedIds.push(currentJoke.id);
+    showToast("📌 Marked as used!");
+  }
+  animateCard("anim-up", advance);
+}
+
+function updateStats() {
+  document.getElementById("stat-saved").textContent = savedJokes.length;
+  document.getElementById("stat-used").textContent = usedIds.length;
+  document.getElementById("stat-skipped").textContent = skippedIds.length;
+  document.getElementById("saved-count").textContent = savedJokes.length;
+  document.getElementById("tab-saved").textContent = savedJokes.length > 0 ? `💾 Saved (${savedJokes.length})` : "💾 Saved";
+}
+
+function updateSavedTab() {
+  const list = document.getElementById("saved-list");
+  if (savedJokes.length === 0) {
+    list.innerHTML = '<div class="empty"><span class="emoji">📭</span><p>No saved jokes yet!<br>Hit 💾 on jokes you like.</p></div>';
+    updateStats();
+    return;
+  }
+  list.innerHTML = savedJokes.map(j => {
+    const themeObj = THEMES.find(t => t.id === j.theme) || { emoji: "🎲" };
+    return `
+      <div class="saved-card">
+        <div class="content">
+          <div style="display:flex;gap:6px;margin-bottom:8px;">
+            <span class="badge badge-theme">${themeObj.emoji} ${j.theme}</span>
+            <span class="badge badge-type">${j.type}</span>
+          </div>
+          <div class="q">${j.q}</div>
+          <div class="a">${j.a}</div>
+        </div>
+        <button class="remove" onclick="removeSaved(${j.id})">✕</button>
+      </div>
+    `;
+  }).join("") + `<button class="btn-clear" onclick="clearSaved()">Clear All Saved</button>`;
+  updateStats();
+}
+
+function removeSaved(id) {
+  savedJokes = savedJokes.filter(j => j.id !== id);
+  updateSavedTab();
+}
+
+function clearSaved() {
+  savedJokes = [];
+  updateSavedTab();
+}
+
+function switchView(v) {
+  currentView = v;
+  document.getElementById("view-main").style.display = v === "main" ? "flex" : "none";
+  document.getElementById("view-main").style.flexDirection = "column";
+  document.getElementById("view-main").style.alignItems = "center";
+  document.getElementById("view-saved").style.display = v === "saved" ? "block" : "none";
+  document.getElementById("tab-main").classList.toggle("active", v === "main");
+  document.getElementById("tab-saved").classList.toggle("active", v === "saved");
+  if (v === "saved") updateSavedTab();
+}
+
+function showToast(msg) {
+  const existing = document.querySelector(".toast");
+  if (existing) existing.remove();
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2000);
+}
+
+// Kick it off
+buildThemePills();
+applyFilters();
+</script>
+</body>
+</html>
